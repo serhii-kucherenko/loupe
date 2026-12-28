@@ -111,21 +111,12 @@ no CSP applies.
 `LoupeCore` has no idea any of this exists. A host that wants capture only never
 takes the product.
 
-## Related: Autopilot
+## What happens to a bundle
 
-**Loupe captures. [Autopilot](https://github.com/serhii-kucherenko/autopilot) decides what to do about it.**
-
-Loupe hands over a bundle and stops there. Autopilot is the loop on the other side: triage
-into tickets, an agent that builds them, staging, and the review that closes it.
-
-The seam between the two is the bundle format, and it is deliberate. Loupe only ever POSTs
-to a URL you configure, with no opinion about issue trackers or agents, so you can adopt
-the capture without adopting the loop. Autopilot can equally take input from anywhere else.
-
-| | What it is | Where |
-|---|---|---|
-| **Loupe** | the annotation SDK, in your app | this repo |
-| **Autopilot** | the loop the bundles feed | https://github.com/serhii-kucherenko/autopilot |
+Loupe hands over a bundle and stops there. It only ever POSTs to a URL you configure, with
+no opinion about issue trackers or agents, so you can point it at whatever triages and
+fixes things on your side. The format is written down in
+[`docs/bundle-format.md`](docs/bundle-format.md).
 
 ## Install
 
