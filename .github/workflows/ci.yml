@@ -68,9 +68,9 @@ jobs:
 
   swift6:
     name: Swift 6 language mode
-    # A newer image on purpose. macos-15 ships a toolchain that rejects
-    # `-swift-version 6` outright, and the job above stays on it deliberately: the
-    # README promises Swift 5.9, and something has to keep proving that.
+    # The jobs above build in Swift 5 mode, which is what the package declares. They
+    # used to run on macos-14 to prove the README's Swift 5.9 promise with an older
+    # toolchain, but GitHub removed that image, so nothing here compiles with 5.9 now.
     #
     # This matters even though the package declares Swift 5 mode. A consumer on
     # Swift 6 compiles these sources as v5 and would never see a diagnostic from
@@ -107,10 +107,9 @@ jobs:
 
   ipad:
     name: Build the demo app, and touch it (iPad and iPhone)
-    # Not macos-15 like the other Apple jobs. XcodeGen writes the newest project
-    # format it knows and offers no way to pin an older one, so the generated
-    # project cannot be opened by the Xcode on that image at all
-    # ("future Xcode project file format (77)").
+    # XcodeGen writes the newest project format it knows and offers no way to pin an
+    # older one, so this job needs a recent Xcode ("future Xcode project file format
+    # (77)" is what an older one says).
     runs-on: macos-15
     # The demo's iOS half - the app delegate, the scene hook, the window attach - is
     # not in any SwiftPM target, so the iOS job above never compiles it. Every
