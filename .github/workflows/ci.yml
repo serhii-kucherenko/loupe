@@ -16,7 +16,7 @@ permissions:
 jobs:
   macos:
     name: Build and test (macOS)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
 
@@ -39,7 +39,7 @@ jobs:
 
   ios:
     name: Build and test (iOS)
-    runs-on: macos-14
+    runs-on: macos-15
     # LoupeUI's UIKit paths never compile on macOS, so the macOS job cannot catch a
     # break in them - and until this job ran tests rather than only a build, the
     # UIKit half of the picker had no coverage at all.
@@ -68,7 +68,7 @@ jobs:
 
   swift6:
     name: Swift 6 language mode
-    # A newer image on purpose. macos-14 ships a toolchain that rejects
+    # A newer image on purpose. macos-15 ships a toolchain that rejects
     # `-swift-version 6` outright, and the job above stays on it deliberately: the
     # README promises Swift 5.9, and something has to keep proving that.
     #
@@ -89,7 +89,7 @@ jobs:
 
   catalyst:
     name: Build (Mac Catalyst)
-    runs-on: macos-14
+    runs-on: macos-15
     # Catalyst can import AppKit but cannot use it, so a standalone
     # `#if canImport(AppKit)` block compiles alongside the UIKit one and then fails
     # on NSPanel. Neither the macOS job nor the iOS job catches that; only this does.
@@ -107,7 +107,7 @@ jobs:
 
   ipad:
     name: Build the demo app, and touch it (iPad and iPhone)
-    # Not macos-14 like the other Apple jobs. XcodeGen writes the newest project
+    # Not macos-15 like the other Apple jobs. XcodeGen writes the newest project
     # format it knows and offers no way to pin an older one, so the generated
     # project cannot be opened by the Xcode on that image at all
     # ("future Xcode project file format (77)").
