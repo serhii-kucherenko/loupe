@@ -151,9 +151,7 @@ final class WindowFinderTests: XCTestCase {
                               backing: .buffered, defer: false)
         window.title = title
         window.contentView = NSView(frame: NSRect(origin: .zero, size: frame.size))
-        // The test process is never the active app, and `orderFront` does not promise the
-        // front to a window whose app is inactive. This does.
-        window.orderFrontRegardless()
+        window.orderFront(nil)
         return window
     }
 
@@ -165,10 +163,15 @@ final class WindowFinderTests: XCTestCase {
         // the window server did not put it there.
         XCTAssertLessThan(sheet.orderedIndex, behind.orderedIndex)
 
-        // A point inside both.
-        let found = WindowFinder.topmost(among: [behind, sheet],
-                                         at: CGPoint(x: 100, y: 100), excluding: nil)
-        XCTAssertEqual(found?.title, "sheet")
+        // A point inside both. Taken from the frame the window ended up with, because
+        // the system may move a window when it comes on screen.
+        let point = CGPoint(x: sheet.frame.midX, y: sheet.frame.midY)
+        let state = "point \(point), sheet \(sheet.frame) visible \(sheet.isVisible), "
+            + "app \(behind.frame) visible \(behind.isVisible)"
+        XCTAssertTrue(behind.frame.contains(point), state)
+
+        let found = WindowFinder.topmost(among: [behind, sheet], at: point, excluding: nil)
+        XCTAssertEqual(found?.title, "sheet", state)
     }
 
     func testAPointOutsideEveryWindowPicksNothing() {
